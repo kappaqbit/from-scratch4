@@ -1,0 +1,40 @@
+[project]
+name = "from-scratch4"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.9",
+    "numpy>=2.4.5",
+    "ruff>=0.15.13",
+    "ty>=0.0.36",
+]
+
+# ==========================================
+# Ruff (Linter) の設定
+# ==========================================
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",  # 基本的な文法エラー、論理エラー、警告
+    "I",            # isort (importの自動整理)
+    "UP",           # pyupgrade (モダンな記法へ自動変換)
+    "ANN",          # ★ flake8-annotations (型注釈を必須にする)
+    "TCH",          # flake8-type-checking
+    "RUF",          # Ruff固有のルール
+]
+
+ignore = [
+    "ANN101", # メソッドの `self` への型注釈を要求（通常は推論されるため不要）
+    "ANN102", # クラスメソッドの `cls` への型注釈を要求（同上）
+    # "ANN401", # ★ Any型の使用を禁止するルール。厳格にするならこのまま、Anyを許容するならコメントアウトを外す
+    "ANN002", # *args に対する型注釈を要求
+    "ANN003", # **kwargs に対する型注釈を要求
+]
+
+[tool.ty.rules]
+invalid-return-type = "error"
+invalid-argument-type = "error"
+unsupported-operator = "error"
+possibly-unresolved-reference = "error"
+possibly-missing-attribute = "error"
